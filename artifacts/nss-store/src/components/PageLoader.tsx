@@ -7,7 +7,7 @@ export default function PageLoader() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setMounted(false);
-    }, 2200);
+    }, 1800);
     return () => clearTimeout(timer);
   }, []);
 

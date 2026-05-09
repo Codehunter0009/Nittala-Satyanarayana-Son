@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { ThemeProvider } from '@/context/ThemeContext'
 import Navbar from '@/components/Navbar'
 import PageLoader from '@/components/PageLoader'
 import FloatingWhatsApp from '@/components/FloatingWhatsApp'
@@ -43,12 +44,14 @@ function AnimatedRoutes() {
 export default function App() {
   const base = import.meta.env.BASE_URL?.replace(/\/$/, '') || ''
   return (
-    <BrowserRouter basename={base}>
-      <div className="grain-overlay" />
-      <PageLoader />
-      <Navbar />
-      <AnimatedRoutes />
-      <FloatingWhatsApp />
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter basename={base}>
+        <div className="grain-overlay" />
+        <PageLoader />
+        <Navbar />
+        <AnimatedRoutes />
+        <FloatingWhatsApp />
+      </BrowserRouter>
+    </ThemeProvider>
   )
 }

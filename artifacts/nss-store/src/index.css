@@ -52,6 +52,7 @@
   --spacing: 0.25rem;
 }
 
+/* ===== LIGHT MODE THEME VARS (default) ===== */
 :root {
   --saffron: #E8640A;
   --deep-red: #6B1A00;
@@ -61,6 +62,79 @@
   --dark-brown: #1A0800;
   --amber-glow: #FF9A3C;
   --green: #1A6B2A;
+
+  --th-bg: #FFF8F0;
+  --th-bg-hero-from: #FF6B00;
+  --th-bg-hero-via: #FFA040;
+  --th-bg-hero-to: #FFF8F0;
+  --th-text: #2D0D00;
+  --th-text-muted: #7C3500;
+  --th-text-subtle: #B05A1A;
+  --th-glass-bg: rgba(255,255,255,0.75);
+  --th-glass-border: rgba(232,100,10,0.25);
+  --th-card-bg: #FFFFFF;
+  --th-navbar-bg: rgba(255,255,255,0.92);
+  --th-navbar-text: #3D1200;
+  --th-badge-bg: rgba(232,100,10,0.10);
+  --th-badge-text: #9A3200;
+  --th-badge-border: rgba(232,100,10,0.30);
+  --th-section-bg: #FFF3E8;
+
+  --background: 30 100% 97%;
+  --foreground: 20 90% 10%;
+  --border: 30 40% 85%;
+  --input: 30 30% 90%;
+  --ring: 25 92% 47%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 90% 10%;
+  --card-border: 30 40% 85%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 90% 10%;
+  --popover-border: 30 40% 85%;
+  --primary: 25 92% 47%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 30 60% 94%;
+  --secondary-foreground: 20 80% 20%;
+  --muted: 30 40% 94%;
+  --muted-foreground: 25 30% 45%;
+  --accent: 35 90% 50%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --sidebar: 30 60% 96%;
+  --sidebar-foreground: 20 80% 15%;
+  --sidebar-border: 30 40% 85%;
+  --sidebar-primary: 25 92% 47%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 35 80% 50%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 30 90% 50%;
+  --chart-1: 25 92% 47%;
+  --chart-2: 35 80% 50%;
+  --chart-3: 120 40% 35%;
+  --chart-4: 45 70% 55%;
+  --chart-5: 10 70% 40%;
+  --radius: 0.5rem;
+}
+
+/* ===== DARK MODE OVERRIDES ===== */
+html.dark-mode {
+  --th-bg: #0D0600;
+  --th-bg-hero-from: #0D0600;
+  --th-bg-hero-via: #0D0600;
+  --th-bg-hero-to: #0D0600;
+  --th-text: #F5D78E;
+  --th-text-muted: rgba(245,215,142,0.70);
+  --th-text-subtle: rgba(245,215,142,0.45);
+  --th-glass-bg: rgba(232,100,10,0.06);
+  --th-glass-border: rgba(245,215,142,0.15);
+  --th-card-bg: rgba(20,10,0,0.8);
+  --th-navbar-bg: rgba(232,100,10,0.06);
+  --th-navbar-text: #F5D78E;
+  --th-badge-bg: rgba(232,100,10,0.10);
+  --th-badge-text: #F5D78E;
+  --th-badge-border: rgba(245,215,142,0.25);
+  --th-section-bg: #100500;
 
   --background: 20 80% 3%;
   --foreground: 40 80% 90%;
@@ -91,37 +165,32 @@
   --sidebar-accent: 35 80% 50%;
   --sidebar-accent-foreground: 40 80% 95%;
   --sidebar-ring: 30 90% 50%;
-  --chart-1: 25 92% 47%;
-  --chart-2: 35 80% 50%;
-  --chart-3: 120 40% 35%;
-  --chart-4: 45 70% 55%;
-  --chart-5: 10 70% 40%;
-  --radius: 0.5rem;
 }
 
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
+
   body {
     font-family: 'Barlow', sans-serif;
-    font-weight: 300;
-    color: #F5D78E;
-    background: #0D0600;
+    font-weight: 400;
+    color: var(--th-text);
+    background: var(--th-bg);
     overflow-x: hidden;
     margin: 0;
     padding: 0;
+    transition: background 0.35s ease, color 0.35s ease;
   }
 }
 
-/* ===== TEMPLE GLASS MORPHISM ===== */
+/* ===== TEMPLE GLASS — adapts to theme ===== */
 .temple-glass {
-  background: rgba(232, 100, 10, 0.06);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 1px rgba(245, 215, 142, 0.12);
+  background: var(--th-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.15);
   position: relative;
   overflow: hidden;
+  transition: background 0.35s ease;
 }
 .temple-glass::before {
   content: '';
@@ -130,22 +199,30 @@
   border-radius: inherit;
   padding: 1.4px;
   background: linear-gradient(180deg,
-    rgba(245,215,142,0.5) 0%, rgba(245,215,142,0.15) 20%,
-    rgba(245,215,142,0.00) 40%, rgba(245,215,142,0.00) 60%,
-    rgba(245,215,142,0.15) 80%, rgba(245,215,142,0.5) 100%);
+    rgba(232,100,10,0.55) 0%, rgba(232,100,10,0.18) 30%,
+    rgba(232,100,10,0.00) 50%, rgba(232,100,10,0.18) 75%,
+    rgba(232,100,10,0.55) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
 
+html.dark-mode .temple-glass::before {
+  background: linear-gradient(180deg,
+    rgba(245,215,142,0.5) 0%, rgba(245,215,142,0.15) 20%,
+    rgba(245,215,142,0.00) 40%, rgba(245,215,142,0.00) 60%,
+    rgba(245,215,142,0.15) 80%, rgba(245,215,142,0.5) 100%);
+}
+
 .temple-glass-strong {
-  background: rgba(201, 130, 10, 0.08);
+  background: var(--th-glass-bg);
   backdrop-filter: blur(50px);
   -webkit-backdrop-filter: blur(50px);
-  box-shadow: 4px 4px 4px rgba(0,0,0,0.1), inset 0 1px 1px rgba(245,215,142,0.20);
+  box-shadow: 4px 4px 4px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.20);
   position: relative;
   overflow: hidden;
+  transition: background 0.35s ease;
 }
 .temple-glass-strong::before {
   content: '';
@@ -154,34 +231,41 @@
   border-radius: inherit;
   padding: 1.4px;
   background: linear-gradient(180deg,
-    rgba(245,215,142,0.60) 0%, rgba(245,215,142,0.25) 20%,
-    rgba(245,215,142,0.00) 40%, rgba(245,215,142,0.00) 60%,
-    rgba(245,215,142,0.25) 80%, rgba(245,215,142,0.60) 100%);
+    rgba(232,100,10,0.65) 0%, rgba(232,100,10,0.25) 20%,
+    rgba(232,100,10,0.00) 40%, rgba(232,100,10,0.00) 60%,
+    rgba(232,100,10,0.25) 80%, rgba(232,100,10,0.65) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
 
+html.dark-mode .temple-glass-strong::before {
+  background: linear-gradient(180deg,
+    rgba(245,215,142,0.60) 0%, rgba(245,215,142,0.25) 20%,
+    rgba(245,215,142,0.00) 40%, rgba(245,215,142,0.00) 60%,
+    rgba(245,215,142,0.25) 80%, rgba(245,215,142,0.60) 100%);
+}
+
 .section-badge {
   display: inline-block;
   font-family: 'Barlow', sans-serif;
   font-size: 0.72rem;
-  font-weight: 500;
-  color: #F5D78E;
-  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--th-badge-text);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 1rem;
-  padding: 0.25rem 1rem;
+  padding: 0.28rem 1rem;
   border-radius: 9999px;
-  border: 1px solid rgba(245,215,142,0.25);
-  background: rgba(232,100,10,0.10);
+  border: 1px solid var(--th-badge-border);
+  background: var(--th-badge-bg);
 }
 
 .grain-overlay {
   position: fixed; inset: 0;
   pointer-events: none; z-index: 100;
-  opacity: 0.025;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-size: 128px 128px;
   background-repeat: repeat;
@@ -223,4 +307,26 @@
 @keyframes mandala-rotate-ccw {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@keyframes name-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.name-shimmer {
+  background: linear-gradient(90deg, #C9820A 0%, #F5D78E 30%, #E8640A 50%, #F5D78E 70%, #C9820A 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: name-shimmer 4s linear infinite;
+}
+
+html:not(.dark-mode) .name-shimmer {
+  background: linear-gradient(90deg, #7C2D12 0%, #C2410C 30%, #9A3412 50%, #C2410C 70%, #7C2D12 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: name-shimmer 4s linear infinite;
 }
